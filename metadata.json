@@ -3,7 +3,10 @@
   "description": "Translate extension for Gnome-Shell - based on translate-shell, inspired by Tudmotu's clipboard-indicator and gufoe's text-translator",
   "name": "Translate Indicator",
   "shell-version": [
-    "46"
+    "46",
+    "47",
+    "48",
+    "49"
   ],
   "url": "https://github.com/sevenuz/gnome-translate-indicator",
   "uuid": "translate-indicator@athenstaedt.net",
