@@ -85,7 +85,7 @@ const TranslateIndicator = GObject.registerClass({
 		this.icon.gicon = Gio.icon_new_for_string(`${TRANS_PATH}icons/icon.svg`);
 		hbox.add_child(this.icon);
 
-		this.actor.add_child(hbox);
+		this.add_child(hbox);
 
 		this._loadSettings();
 		this._buildMenu();
@@ -127,7 +127,7 @@ const TranslateIndicator = GObject.registerClass({
 			reactive: true,
 			x_expand: true,
 			y_expand: true,
-			vertical: true
+			orientation: Clutter.Orientation.VERTICAL
 		});
 		actor.add_child(scrollI, {
 			x_fill: true,
@@ -166,14 +166,14 @@ const TranslateIndicator = GObject.registerClass({
 		this.outputEntry.get_clutter_text().set_editable(false);
 
 		let _boxI = new St.BoxLayout({
-			vertical: true,
+			orientation: Clutter.Orientation.VERTICAL,
 		});
 		_boxI.add_child(this.inputEntry, {
 			y_fill: true,
 			x_fill: true,
 		});
 		let _boxO = new St.BoxLayout({
-			vertical: true,
+			orientation: Clutter.Orientation.VERTICAL,
 		});
 		_boxO.add_child(this.outputEntry, {
 			y_fill: true,
@@ -181,7 +181,7 @@ const TranslateIndicator = GObject.registerClass({
 		});
 		scrollI.add_child(_boxI);
 		scrollO.add_child(_boxO);
-		menuSection.actor.add_child(actor, { expand: true });
+		menuSection.add_child(actor, { expand: true });
 
 		that.searchEntry.get_clutter_text().connect(
 			'text-changed',
